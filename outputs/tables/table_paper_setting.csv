@@ -1,0 +1,3 @@
+tag,split,encoder,accuracy,recall,precision,mcc,f1,auroc,aupr
+paper_prottrans_cold_target_f0_s1,cold_target,prottrans,0.8123,0.5627,0.6989,0.5056,0.6234,0.8559,0.7027
+paper_prottrans_random_f0_s1,random,prottrans,0.8724,0.749,0.8011,0.6861,0.7742,0.927,0.8639

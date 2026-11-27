@@ -1,0 +1,9 @@
+split,encoder,T,ece_before,ece_after,brier_before,brier_after,ece_reduction
+random,esm2,1.223,0.0392,0.0241,0.1133,0.1114,0.3868
+random,prottrans,1.2884,0.0505,0.0322,0.1181,0.1153,0.3619
+cold_target_random,esm2,1.2638,0.0431,0.0249,0.1288,0.1266,0.4216
+cold_target_random,prottrans,1.3724,0.0557,0.0287,0.1287,0.125,0.4849
+cold_target,esm2,1.4798,0.0659,0.0372,0.1447,0.1396,0.4355
+cold_target,prottrans,1.4793,0.0592,0.0355,0.1419,0.1387,0.4012
+cold_drug,esm2,1.6654,0.0982,0.043,0.1873,0.1785,0.5622
+cold_drug,prottrans,1.6572,0.0889,0.0572,0.1834,0.1764,0.3573

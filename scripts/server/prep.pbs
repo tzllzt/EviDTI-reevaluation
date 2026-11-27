@@ -1,0 +1,27 @@
+#!/bin/bash
+#PBS -P your_project_code
+#PBS -N evidti_prep
+#PBS -j oe
+#PBS -l walltime=03:00:00
+#PBS -l select=1:ncpus=36:mpiprocs=1:ompthreads=36:ngpus=1
+# ESM-2 feature extraction, then a 1-epoch smoke run per encoder (this also builds both
+# PyG caches, so the main jobs can start in parallel without racing on them).
+source /scratch/$(whoami)/evidti/code/scripts/server/env.sh
+cd $REPO
+stage
+set -x
+rm -rf runs_smoke
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+[ -s dataset/davis/davis_t_feature_esm2.npy ] || pyrun step2_extract_esm2.py
+for enc in prottrans esm2; do
+  pyrun step3_train.py --encoder $enc --split_file splits/random.json --fold 0 --epochs 1 \
+    --out_root runs_smoke --tag smoke_$enc --num_workers 0
+done
+ls -la runs_smoke/*/
+# fail the job (so dependent training jobs are not released) unless both smoke runs finished
+for enc in prottrans esm2; do
+  for f in metrics.json preds_test.csv preds_val.csv; do
+    [ -s runs_smoke/smoke_$enc/$f ] || { echo "SMOKE FAILED: missing $enc/$f"; exit 1; }
+  done
+done
+cat runs_smoke/*/metrics.json

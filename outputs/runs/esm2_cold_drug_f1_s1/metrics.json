@@ -1,0 +1,23 @@
+{
+  "n": 5306,
+  "pos_rate": 0.28326422917451943,
+  "accuracy": 0.7304937806257068,
+  "recall": 0.3978709248170326,
+  "precision": 0.5325022261798753,
+  "mcc": 0.2866056785611008,
+  "f1": 0.45544554455445546,
+  "auroc": 0.6738548496835761,
+  "aupr": 0.5037230364885944,
+  "encoder": "esm2",
+  "split_file": "splits/cold_drug.json",
+  "fold": 1,
+  "seed": 1,
+  "epochs": 30,
+  "lr": 0.0008,
+  "batch_size": 32,
+  "num_workers": 0,
+  "out_root": "runs_v2",
+  "tag": "esm2_cold_drug_f1_s1",
+  "split": "cold_drug",
+  "train_seconds": 8683.051191568375
+}

@@ -1,0 +1,15 @@
+# Local, CPU side (Python 3.12): splits, analysis, figures, slides
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+biopython==1.88
+python-pptx==1.0.2
+rdkit==2026.9.1          # drug similarity (step 10)
+Markdown==3.11.2         # walkthrough PDF (docs/build_pdf.py)
+PyMuPDF==2.0             # slide / PDF rendering checks
+pillow==13.0.0
+
+# GPU server side (run inside the NGC container pytorch_2.4.0a0-cuda_12.5.0_ngc_24.06.sif, Python 3.10):
+#   torch 2.4 (from the container), torch_geometric==2.5.3, rdkit==2026.9.1, yacs==0.1.8, fair-esm==2.0.0

@@ -1,0 +1,10 @@
+#!/bin/bash
+#PBS -P your_project_code
+#PBS -N evidti_demo
+#PBS -j oe
+#PBS -l walltime=01:00:00
+#PBS -l select=1:ncpus=36:mpiprocs=1:ompthreads=36:ngpus=1
+# Batch version of demo_live.sh: a 2-epoch training run whose output you can follow live.
+#   qsub /scratch/$(whoami)/evidti/code/scripts/server/demo.pbs
+#   tail -f /scratch/$(whoami)/evidti/demo_live.log        (Ctrl+C stops watching, not the job)
+bash /scratch/$(whoami)/evidti/code/scripts/server/demo_live.sh > /scratch/$(whoami)/evidti/demo_live.log 2>&1

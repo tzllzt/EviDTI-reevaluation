@@ -1,0 +1,10 @@
+split,encoder,removed,auroc,full_mean,full_sd,delta
+cold_drug,prottrans,2d,0.6764,0.7712,0.0175,-0.0948
+cold_target,prottrans,2d,0.8584,0.8574,0.0084,0.001
+random,prottrans,2d,0.8924,0.8946,0.0087,-0.0022
+cold_drug,prottrans,3d,0.7687,0.7712,0.0175,-0.0024
+cold_target,prottrans,3d,0.8564,0.8574,0.0084,-0.001
+random,prottrans,3d,0.8956,0.8946,0.0087,0.001
+cold_drug,prottrans,prot,0.7029,0.7712,0.0175,-0.0683
+cold_target,prottrans,prot,0.8069,0.8574,0.0084,-0.0506
+random,prottrans,prot,0.8154,0.8946,0.0087,-0.0792

@@ -1,0 +1,9 @@
+split,encoder,auroc_original,auroc_protein_shuffled,sd_protein_shuffled,auroc_drug_shuffled,sd_drug_shuffled,repeats
+cold_drug,esm2,0.7882,0.6147,0.0068,0.6173,0.0312,3
+cold_target,esm2,0.8561,0.7604,0.0131,0.5073,0.0495,3
+cold_target_random,esm2,0.8437,0.7596,0.011,0.5141,0.0462,3
+random,esm2,0.8983,0.7671,0.0068,0.5215,0.0586,3
+cold_drug,prottrans,0.7766,0.6644,0.0037,0.5751,0.104,3
+cold_target,prottrans,0.864,0.7711,0.0125,0.5055,0.0469,3
+cold_target_random,prottrans,0.8603,0.7627,0.0105,0.51,0.0491,3
+random,prottrans,0.8819,0.744,0.008,0.5229,0.0537,3

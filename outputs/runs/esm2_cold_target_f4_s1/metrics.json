@@ -1,0 +1,23 @@
+{
+  "n": 5100,
+  "pos_rate": 0.2784313725490196,
+  "accuracy": 0.8107843137254902,
+  "recall": 0.5816901408450704,
+  "precision": 0.6900584795321637,
+  "mcc": 0.5085736569381631,
+  "f1": 0.6312571646923959,
+  "auroc": 0.8412681797305572,
+  "aupr": 0.7103086419275015,
+  "encoder": "esm2",
+  "split_file": "splits/cold_target.json",
+  "fold": 4,
+  "seed": 1,
+  "epochs": 30,
+  "lr": 0.0008,
+  "batch_size": 32,
+  "num_workers": 0,
+  "out_root": "runs_v2",
+  "tag": "esm2_cold_target_f4_s1",
+  "split": "cold_target",
+  "train_seconds": 8202.210515260696
+}

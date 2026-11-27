@@ -1,0 +1,11 @@
+# Modality ablation (ProtTrans, fold 0, seed 1): one input branch zeroed before fusion
+# encoder split fold seed tag_prefix extra args
+prottrans random 0 1 noprot --ablate protein
+prottrans random 0 1 no2d --ablate drug2d
+prottrans random 0 1 no3d --ablate drug3d
+prottrans cold_target 0 1 noprot --ablate protein
+prottrans cold_target 0 1 no2d --ablate drug2d
+prottrans cold_target 0 1 no3d --ablate drug3d
+prottrans cold_drug 0 1 noprot --ablate protein
+prottrans cold_drug 0 1 no2d --ablate drug2d
+prottrans cold_drug 0 1 no3d --ablate drug3d

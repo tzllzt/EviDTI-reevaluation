@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -P your_project_code
+#PBS -N evidti_perm
+#PBS -j oe
+#PBS -l walltime=03:00:00
+#PBS -l select=1:ncpus=36:mpiprocs=1:ompthreads=36:ngpus=1
+# Inference-only permutation test (step4_perm_test.py) on the seed-1, fold-0 model of every split.
+source /scratch/$(whoami)/evidti/code/scripts/server/env.sh
+cd $REPO
+stage
+export OMP_NUM_THREADS=36
+tags=""
+for split in cold_target random cold_target_random cold_drug; do
+  for enc in prottrans esm2; do tags="$tags ${enc}_${split}_f0_s1"; done
+done
+pyrun step4_perm_test.py --tags $tags --repeats 3

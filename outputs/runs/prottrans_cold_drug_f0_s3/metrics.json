@@ -1,0 +1,23 @@
+{
+  "n": 5306,
+  "pos_rate": 0.2629099133056917,
+  "accuracy": 0.7766679231059178,
+  "recall": 0.5096774193548387,
+  "precision": 0.5866336633663366,
+  "mcc": 0.40011809027660317,
+  "f1": 0.5454545454545454,
+  "auroc": 0.7556143915378827,
+  "aupr": 0.5768857575258528,
+  "encoder": "prottrans",
+  "split_file": "splits/cold_drug.json",
+  "fold": 0,
+  "seed": 3,
+  "epochs": 30,
+  "lr": 0.0008,
+  "batch_size": 32,
+  "num_workers": 0,
+  "out_root": "runs_v2",
+  "tag": "prottrans_cold_drug_f0_s3",
+  "split": "cold_drug",
+  "train_seconds": 6645.832804918289
+}

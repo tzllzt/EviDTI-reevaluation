@@ -1,0 +1,37 @@
+#!/bin/bash
+#PBS -P your_project_code
+#PBS -N evidti_train
+#PBS -j oe
+#PBS -l walltime=20:00:00
+#PBS -l select=1:ncpus=36:mpiprocs=1:ompthreads=36:ngpus=1
+# Runs every NCHUNK-th line of $MANIFEST (default manifest.txt) starting at CHUNK, PAR trainings
+# at a time on one A40 (EviDTI is CPU-bound, so several processes share a GPU well).
+#   qsub -v CHUNK=0,NCHUNK=4,PAR=3,MANIFEST=manifest_seeds.txt train_chunk.pbs
+# Manifest lines: encoder split fold seed [tag_prefix extra step3_train.py args...]
+source /scratch/$(whoami)/evidti/code/scripts/server/env.sh
+cd $REPO
+stage
+CHUNK=${CHUNK:-0}; NCHUNK=${NCHUNK:-4}; PAR=${PAR:-3}; MANIFEST=${MANIFEST:-manifest.txt}
+export OMP_NUM_THREADS=$((36 / PAR))
+mkdir -p runs_v2/logs
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+LIST=runs_v2/logs/${MANIFEST%.txt}_chunk$CHUNK.list
+grep -v '^#' $W/code/scripts/server/$MANIFEST | awk -v c=$CHUNK -v n=$NCHUNK 'NF>=4 && (NR-1)%n==c' > $LIST
+echo "chunk $CHUNK runs:"; cat $LIST
+
+run_one() {
+  set -- $1
+  local enc=$1 split=$2 fold=$3 seed=$4 prefix=""; shift 4
+  [ $# -gt 0 ] && { prefix="$1_"; shift; }
+  tag="${prefix}${enc}_${split}_f${fold}_s${seed}"
+  echo "$(date +%T) start $tag"
+  # later options (e.g. --epochs/--lr from the manifest) override the defaults before them
+  pyrun step3_train.py --encoder $enc --split_file splits/$split.json --fold $fold --seed $seed \
+    --epochs 30 --num_workers 0 --tag $tag "$@" > runs_v2/logs/$tag.log 2>&1 \
+    && echo "$(date +%T) done  $tag" || echo "$(date +%T) FAIL  $tag (see runs_v2/logs/$tag.log)"
+}
+export -f run_one pyrun
+export W REPO IMG
+tr '\n' '\0' < $LIST | xargs -0 -P $PAR -I{} bash -c 'run_one "{}"'
+echo "chunk $CHUNK finished $(date)"

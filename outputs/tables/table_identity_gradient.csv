@@ -1,0 +1,13 @@
+split,encoder,identity_bin,n_pairs,n_kinases,auroc,mean_u
+cold_target_random,prottrans,<40%,8772,129,0.8561,0.1684
+cold_target_random,prottrans,40-50%,4420,65,0.8709,0.1764
+cold_target_random,prottrans,50-70%,8228,121,0.8709,0.1725
+cold_target_random,prottrans,>=70%,4352,64,0.8865,0.1648
+cold_target_random,esm2,<40%,8772,129,0.8506,0.19
+cold_target_random,esm2,40-50%,4420,65,0.8597,0.1937
+cold_target_random,esm2,50-70%,8228,121,0.8693,0.1893
+cold_target_random,esm2,>=70%,4352,64,0.8766,0.1879
+cold_target,prottrans,<40%,18224,268,0.835,0.1918
+cold_target,prottrans,40-50%,7548,111,0.8686,0.2004
+cold_target,esm2,<40%,18224,268,0.8251,0.193
+cold_target,esm2,40-50%,7548,111,0.86,0.1922

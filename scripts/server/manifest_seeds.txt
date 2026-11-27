@@ -1,0 +1,36 @@
+# Extra runs (submitted 2026-10-28). Paper-setting runs first: they take ~9 h, so they start in wave 1.
+# encoder split fold seed [tag_prefix extra args]
+prottrans random 0 1 paper --lr 5e-4 --epochs 150
+prottrans cold_target 0 1 paper --lr 5e-4 --epochs 150
+prottrans random 0 2
+esm2 random 0 2
+prottrans cold_target 0 2
+esm2 cold_target 0 2
+prottrans cold_drug 0 2
+esm2 cold_drug 0 2
+prottrans cold_target_random 0 2
+esm2 cold_target_random 0 2
+prottrans random 0 3
+esm2 random 0 3
+prottrans cold_target 0 3
+esm2 cold_target 0 3
+prottrans cold_drug 0 3
+esm2 cold_drug 0 3
+prottrans cold_target_random 0 3
+esm2 cold_target_random 0 3
+prottrans random 0 4
+esm2 random 0 4
+prottrans cold_target 0 4
+esm2 cold_target 0 4
+prottrans cold_drug 0 4
+esm2 cold_drug 0 4
+prottrans cold_target_random 0 4
+esm2 cold_target_random 0 4
+prottrans random 0 5
+esm2 random 0 5
+prottrans cold_target 0 5
+esm2 cold_target 0 5
+prottrans cold_drug 0 5
+esm2 cold_drug 0 5
+prottrans cold_target_random 0 5
+esm2 cold_target_random 0 5

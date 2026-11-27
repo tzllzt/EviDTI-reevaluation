@@ -1,0 +1,5 @@
+split,drug_only,protein_only,drug_plus_protein,evidti_prottrans
+random,0.8093,0.667,0.8517,0.885
+cold_target_random,0.8079,0.5,0.8079,0.8707
+cold_target,0.8059,0.5,0.8059,0.846
+cold_drug,0.5,0.669,0.669,0.7274

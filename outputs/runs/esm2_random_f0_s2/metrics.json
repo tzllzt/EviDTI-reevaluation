@@ -1,0 +1,23 @@
+{
+  "n": 2578,
+  "pos_rate": 0.2920868890612878,
+  "accuracy": 0.8452288595810706,
+  "recall": 0.6228419654714475,
+  "precision": 0.803082191780822,
+  "mcc": 0.6081556488344682,
+  "f1": 0.7015706806282722,
+  "auroc": 0.897864614600957,
+  "aupr": 0.8106861431900478,
+  "encoder": "esm2",
+  "split_file": "splits/random.json",
+  "fold": 0,
+  "seed": 2,
+  "epochs": 30,
+  "lr": 0.0008,
+  "batch_size": 32,
+  "num_workers": 0,
+  "out_root": "runs_v2",
+  "tag": "esm2_random_f0_s2",
+  "split": "random",
+  "train_seconds": 10987.223723173141
+}

@@ -1,0 +1,23 @@
+{
+  "n": 5168,
+  "pos_rate": 0.25677244582043346,
+  "accuracy": 0.8272058823529411,
+  "recall": 0.5154483798040693,
+  "precision": 0.7323340471092077,
+  "mcc": 0.5112928057802755,
+  "f1": 0.6050420168067226,
+  "auroc": 0.8618228305356458,
+  "aupr": 0.7061114839402899,
+  "encoder": "prottrans",
+  "split_file": "splits/cold_target_random.json",
+  "fold": 0,
+  "seed": 3,
+  "epochs": 30,
+  "lr": 0.0008,
+  "batch_size": 32,
+  "num_workers": 0,
+  "out_root": "runs_v2",
+  "tag": "prottrans_cold_target_random_f0_s3",
+  "split": "cold_target_random",
+  "train_seconds": 6761.188798189163
+}
