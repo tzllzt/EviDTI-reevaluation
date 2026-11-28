@@ -1,0 +1,5 @@
+split,encoder,folds,kinases,auroc_perfold_mean,auroc_pooled,ci_kinase,ci_cluster
+cold_target,prottrans,5,561,0.5638,0.566,"[0.506, 0.625]","[0.503, 0.628]"
+cold_target,esm2,5,561,0.6095,0.605,"[0.552, 0.659]","[0.551, 0.661]"
+cold_target_random,prottrans,5,563,0.5848,0.5809,"[0.521, 0.640]","[0.524, 0.638]"
+cold_target_random,esm2,5,563,0.5435,0.541,"[0.481, 0.605]","[0.480, 0.600]"

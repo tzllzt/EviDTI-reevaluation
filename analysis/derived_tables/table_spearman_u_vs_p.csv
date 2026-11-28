@@ -1,0 +1,9 @@
+split,encoder,spearman
+random,prottrans,0.9893
+cold_target_random,prottrans,0.9927
+cold_target,prottrans,0.9872
+cold_drug,prottrans,0.9859
+random,esm2,0.9852
+cold_target_random,esm2,0.989
+cold_target,esm2,0.9903
+cold_drug,esm2,0.9803

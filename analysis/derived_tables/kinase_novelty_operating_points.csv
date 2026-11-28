@@ -1,0 +1,5 @@
+split,encoder,auroc,tpr@fpr5,tpr@fpr10,tpr@fpr20
+cold_target,prottrans,0.566,0.0,0.016,0.071
+cold_target,esm2,0.605,0.0,0.029,0.203
+cold_target_random,prottrans,0.581,0.003,0.016,0.095
+cold_target_random,esm2,0.541,0.0,0.005,0.055

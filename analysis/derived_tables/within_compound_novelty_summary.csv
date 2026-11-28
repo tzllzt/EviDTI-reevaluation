@@ -1,0 +1,7 @@
+,,novelty_u,novelty_u,novelty_u,novelty_maxp,novelty_maxp,novelty_maxp
+,,size,mean,std,size,mean,std
+split,encoder,,,,,,
+cold_target,esm2,309,0.545,0.091,309,0.545,0.091
+cold_target,prottrans,309,0.529,0.107,309,0.527,0.104
+cold_target_random,esm2,314,0.525,0.078,314,0.523,0.079
+cold_target_random,prottrans,314,0.536,0.078,314,0.532,0.077

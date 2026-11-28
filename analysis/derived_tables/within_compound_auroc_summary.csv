@@ -1,0 +1,7 @@
+split,encoder,n_drug_folds,median,q25,q75,frac_above_half
+cold_drug,esm2,68,0.748,0.696,0.822,0.912
+cold_drug,prottrans,68,0.761,0.673,0.822,0.912
+cold_target,esm2,328,0.707,0.606,0.795,0.878
+cold_target,prottrans,328,0.714,0.606,0.805,0.896
+cold_target_random,esm2,330,0.748,0.66,0.814,0.945
+cold_target_random,prottrans,330,0.772,0.683,0.839,0.942

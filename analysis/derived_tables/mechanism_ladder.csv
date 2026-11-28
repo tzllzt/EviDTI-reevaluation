@@ -1,0 +1,6 @@
+variant,auroc,per_compound_median,per_compound_frac_gt_half,novelty_pooled,novelty_matched,novelty_matched_sd,errdet_u
+protein branch removed,0.8069,0.5,0.242,0.5016,0.5105,0.197,0.7307
+full model,0.864,0.7275,0.894,0.5234,0.5264,0.0763,0.7684
+drug 3D removed,0.8564,0.7232,0.909,0.5379,0.5552,0.0947,0.7733
+drug 2D removed,0.8584,0.7197,0.894,0.5525,0.5736,0.0972,0.7585
+"full model, 150 epochs",0.8559,0.7231,0.894,0.5565,0.5915,0.1011,0.7672

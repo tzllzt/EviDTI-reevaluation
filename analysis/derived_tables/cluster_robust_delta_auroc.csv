@@ -1,0 +1,4 @@
+split,unit,n_units,dAUROC,lo,hi
+cold_target,kinase cluster,227,-0.0092,-0.0142,-0.0037
+cold_target_random,kinase cluster,227,-0.006,-0.0102,-0.0019
+cold_drug,compound,68,-0.0017,-0.0287,0.0247

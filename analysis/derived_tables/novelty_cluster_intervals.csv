@@ -1,0 +1,15 @@
+split,encoder,level,n_items,u,u_lo,u_hi,maxp,maxp_lo,maxp_hi,diff,diff_lo,diff_hi
+cold_target_random,prottrans,pair,5,0.516,0.506,0.525,0.515,0.505,0.524,0.0012,0.0002,0.0022
+cold_target_random,prottrans,within_compound,314,0.536,0.523,0.551,0.532,0.519,0.546,0.0045,0.0023,0.0068
+cold_target_random,prottrans,discrimination,330,0.75,0.725,0.774,0.75,0.725,0.774,0.0,0.0,0.0
+cold_target_random,esm2,pair,5,0.51,0.502,0.519,0.51,0.502,0.519,0.0002,-0.0008,0.0015
+cold_target_random,esm2,within_compound,314,0.525,0.512,0.537,0.523,0.511,0.536,0.002,-0.0006,0.0044
+cold_target_random,esm2,discrimination,330,0.728,0.702,0.756,0.728,0.702,0.756,0.0,0.0,0.0
+cold_target,prottrans,pair,5,0.513,0.503,0.523,0.512,0.503,0.522,0.0009,-0.0014,0.0032
+cold_target,prottrans,within_compound,309,0.529,0.513,0.546,0.527,0.51,0.545,0.0029,-0.0011,0.0059
+cold_target,prottrans,discrimination,328,0.691,0.665,0.716,0.691,0.665,0.716,0.0,0.0,0.0
+cold_target,esm2,pair,5,0.518,0.508,0.527,0.517,0.507,0.526,0.0006,-0.0013,0.0028
+cold_target,esm2,within_compound,309,0.545,0.523,0.567,0.545,0.522,0.567,0.0006,-0.0037,0.0053
+cold_target,esm2,discrimination,328,0.684,0.656,0.708,0.684,0.656,0.708,0.0,0.0,0.0
+cold_drug,prottrans,pair,5,0.642,0.583,0.699,0.629,0.568,0.687,0.0132,0.008,0.0199
+cold_drug,esm2,pair,5,0.634,0.569,0.692,0.622,0.556,0.683,0.0123,0.0071,0.0179

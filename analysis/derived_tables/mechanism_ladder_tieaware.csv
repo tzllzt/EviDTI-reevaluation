@@ -1,0 +1,6 @@
+variant,auroc,per_cmpd_median,per_cmpd_frac_gt,novelty_matched,novelty_matched_sd
+protein branch removed,0.8069,0.5,0.0,0.5,0.0
+full model,0.864,0.7275,0.894,0.5264,0.0763
+drug 3D removed,0.8564,0.7232,0.909,0.5552,0.0947
+drug 2D removed,0.8584,0.7197,0.894,0.5736,0.0972
+"full model, 150 epochs",0.8559,0.7231,0.894,0.5915,0.1011

@@ -1,0 +1,5 @@
+split,encoder,kinase_fold,u,u_lo,u_hi,maxp,maxp_lo,maxp_hi,diff,diff_lo,diff_hi
+cold_target,prottrans,561,0.545,0.484,0.607,0.559,0.497,0.624,-0.014,-0.045,0.014
+cold_target,esm2,561,0.592,0.533,0.649,0.595,0.541,0.648,-0.003,-0.038,0.032
+cold_target_random,prottrans,563,0.57,0.513,0.63,0.584,0.528,0.641,-0.014,-0.04,0.01
+cold_target_random,esm2,563,0.53,0.468,0.589,0.533,0.472,0.59,-0.003,-0.033,0.027

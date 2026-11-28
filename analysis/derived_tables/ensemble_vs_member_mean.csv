@@ -1,0 +1,5 @@
+split,errdet_member_mean,errdet_member_sd,errdet_ensemble_1maxp,errdet_ensemble_sd
+random,0.7904,0.0124,0.8175,0.8011
+cold_target_random,0.7699,0.003,0.7803,0.7587
+cold_target,0.7709,0.0145,0.7943,0.7741
+cold_drug,0.6758,0.0427,0.7113,0.6867

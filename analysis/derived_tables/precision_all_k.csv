@@ -1,0 +1,9 @@
+split,encoder,max_spread,mean_spread,k_at_max
+random,prottrans,0.0,0.0,10
+random,esm2,0.0,0.0,10
+cold_target_random,prottrans,0.0,0.0,10
+cold_target_random,esm2,0.0014,4e-05,144
+cold_target,prottrans,0.0,0.0,10
+cold_target,esm2,0.0012,3e-05,167
+cold_drug,prottrans,0.0034,0.00039,178
+cold_drug,esm2,0.0167,0.00194,12

@@ -1,13 +1,19 @@
-# Does EviDTI know what it doesn't know?
+# Similarity-controlled auditing of uncertainty in drug-target interaction prediction
 
-BMI5101 Group 13 (NUS, AY2026/27 Sem 1), Topic P3 — code and results for our final presentation.
+Code, split definitions and per-pair predictions for the manuscript
+*A Similarity-Controlled Framework for Auditing Uncertainty in Drug-Target Interaction Prediction*.
+The study audits **EviDTI** (Zhao et al., *Nature Communications* 16:6915, 2025), an evidential
+deep-learning model for drug-target interaction prediction, on the Davis kinase dataset. The work
+began as a BMI5101 Group 13 project (NUS, AY2026/27 Sem 1).
 
-We re-evaluate **EviDTI** (Zhao et al., *Nature Communications* 16:6915, 2025), an evidential deep-learning model for drug–target interaction prediction, on the Davis kinase dataset:
+The audit covers:
 
-1. **Reproduction** on the official random split, plus an audit of where the official code differs from the paper.
-2. **Generalisation** to unseen drugs and unseen targets. Kinases come in paralog families, so we add a target split clustered at 50% sequence identity.
-3. **Uncertainty:** does evidential uncertainty flag errors and unseen inputs better than the predicted probability alone?
-4. **Encoder upgrade:** ProtTrans → ESM-2 650M protein embeddings.
+1. **Reproduction** on the official random split, plus differences between the code and the paper.
+2. **Similarity-controlled evaluation:** conventional and sequence-clustered (50% identity) cold-target
+   splits, compared on identical test kinases; random-pair and cold-drug splits as references.
+3. **Uncertainty:** vacuity against a probability-based control for error ranking, target reliance, and
+   detection of new compounds and kinases at three levels.
+4. **Remedies:** temperature scaling, deep ensembles and familiarity features; ProtTrans against ESM-2.
 
 The design decisions and the reasons behind them are in `docs/DECISIONS.md`.
 
@@ -33,6 +39,7 @@ The design decisions and the reasons behind them are in `docs/DECISIONS.md`.
 │   ├── metrics_lib.py        metrics: calibration, uncertainty, risk–coverage, paired tests
 │   ├── run_analysis.py       runs steps 5–9 in one command
 │   └── server/               GPU-server (PBS) job scripts, run lists, evidence script
+├── analysis/                 analyses, figures and tables of the manuscript
 ├── splits/                   the exact splits we used (index files) + identity matrix
 └── outputs/
     ├── runs/                 one folder per training run (79): metrics.json, per-pair predictions
@@ -95,6 +102,36 @@ Compute: GPU server with NVIDIA A40 GPUs. 36 main runs, 43 extra runs (seeds, pa
 | Uncertainty ranking (top-k precision) | `outputs/tables/table_ranking.csv` |
 
 Every per-pair prediction behind these tables is in `outputs/runs/<tag>/preds_test.csv`.
+
+## Manuscript analyses
+
+The scripts in `analysis/` work on the saved predictions (CPU). Run them from the repository root
+after `scripts/run_analysis.py`; `make_figures.py` and the dataset statistics also need
+`data/davis/davis_total_cid_unid.csv`. Outputs go to `analysis/derived_tables/` and
+`analysis/figures/`.
+
+```bash
+python analysis/make_tables.py
+python analysis/analyze_within_compound.py
+python analysis/analyze_ablation_ladder.py
+python analysis/analyze_kinase_level.py
+python analysis/analyze_operating_points.py
+python analysis/analyze_matched_coverage.py
+python analysis/analyze_paired_designs.py
+python analysis/analyze_paired_error.py
+python analysis/make_figures.py
+python analysis/make_supporting_tables.py
+```
+
+| Result in the manuscript | Script |
+|---|---|
+| Same test kinases under both cold-target designs | `analysis/analyze_paired_designs.py` |
+| Error ranking, vacuity against the probability control | `analysis/analyze_paired_error.py` |
+| Novelty detection at pair, within-compound and kinase level | `analysis/analyze_paired_designs.py` |
+| Target reliance and ablation ladder | `analysis/analyze_kinase_level.py` |
+| Familiarity models, risk at coverage, precision at k | `analysis/analyze_paired_designs.py` |
+| Figures 1 to 6 and the table-of-contents graphic | `analysis/make_figures.py` |
+| Supporting Information tables | `analysis/make_supporting_tables.py` |
 
 ## Acknowledgement
 

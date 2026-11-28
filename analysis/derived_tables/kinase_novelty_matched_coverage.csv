@@ -1,0 +1,9 @@
+split,encoder,score,folds,auroc_mean,auroc_sd
+cold_target,prottrans,u,5,0.544,0.056
+cold_target,prottrans,maxp,5,0.563,0.075
+cold_target,esm2,u,5,0.595,0.042
+cold_target,esm2,maxp,5,0.597,0.039
+cold_target_random,prottrans,u,5,0.569,0.053
+cold_target_random,prottrans,maxp,5,0.583,0.034
+cold_target_random,esm2,u,5,0.532,0.04
+cold_target_random,esm2,maxp,5,0.536,0.041
